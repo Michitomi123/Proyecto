@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Impacto Económico - La Paz</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Simulador de Impacto Económico en Contexto de Crisis</h1>
+        <p>Análisis interactivo del abastecimiento y precios en La Paz - Bolivia</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#contexto">Contexto Local</a></li>
+            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#casos">Casos de Estudio</a></li>
+            <li><a href="#conclusiones">Conclusiones</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio" class="tarjeta">
+            <h2>Inicio y Objetivo del Proyecto</h2>
+            <p>Este simulador web es una herramienta educativa diseñada para calcular, representar y comprender cómo factores externos como los bloqueos de carreteras afectaron los precios de la canasta familiar y la estabilidad de sectores productivos clave en el departamento de La Paz en los últimos días.</p>
+        </section>
+
+        <!-- SECCIÓN CONTEXTO -->
+        <section id="contexto" class="tarjeta">
+            <h2>Contexto del Desafío en La Paz</h2>
+            <p>En los últimos días, la ciudad de La Paz y sus alrededores han experimentado dificultades logísticas debido a conflictos sociales y bloqueos de rutas. Este escenario interrumpe la cadena de suministro de alimentos que llegan desde el oriente y los valles. Como consecuencia directa, los insumos y productos finales sufren un incremento drástico de precios. Un claro ejemplo es el <strong>sector avícola</strong>: los bloqueos impiden la llegada de alimento balanceado (maíz/soya), lo que genera desnutrición y mortandad masiva de aves (pérdida de ganado avícola), reduciendo la oferta y disparando el precio del pollo en los mercados paceños.</p>
+        </section>
+
+        <!-- SECCIÓN SIMULADOR -->
+        <section id="simulador" class="tarjeta">
+            <h2>Simulador de Precios e Impacto Avícola</h2>
+            <form id="formulario-simulador">
+                <div class="grupo-control">
+                    <label for="producto">Seleccione el sector / producto a evaluar:</label>
+                    <select id="producto" required>
+                        <option value="">-- Seleccione una opción --</option>
+                        <option value="pollo">Carne de Pollo (Sector Avícola - Afectado por bloqueos y mortandad)</option>
+                        <option value="arroz">Arroz (Canasta básica - Escasez por transporte)</option>
+                        <option value="papa">Papa (Consumo masivo - Desvíos de ruta)</option>
+                    </select>
+                </div>
+
+                <div class="grupo-control">
+                    <label for="precio-anterior">Precio Anterior Promedio (Bs):</label>
+                    <input type="number" id="precio-anterior" step="0.1" min="0.1" placeholder="Ej. 15.0" required>
+                </div>
+
+                <div class="grupo-control">
+                    <label for="precio-actual">Precio Actual en Crisis (Bs):</label>
+                    <input type="number" id="precio-actual" step="0.1" min="0.1" placeholder="Ej. 22.0" required>
+                </div>
+
+                <div class="grupo-control">
+                    <label for="cantidad">Cantidad consumida por la familia (Semanales / Unidades o Kilos):</label>
+                    <input type="number" id="cantidad" min="1" placeholder="Ej. 4" required>
+                </div>
+
+                <div class="grupo-control" id="contenedor-avicola" style="display: none;">
+                    <label for="bajas-avicolas">Estimación de pérdidas en granjas avícolas de la región (Mortandad de aves - %):</label>
+                    <input type="number" id="bajas-avicolas" min="0" max="100" value="0" placeholder="Ej. 30">
+                </div>
+
+                <div class="botones">
+                    <button type="button" id="btn-calcular" class="btn-primario">Calcular Impacto</button>
+                    <button type="button" id="btn-limpiar" class="btn-secundario">Limpiar Datos</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SECCIÓN RESULTADOS (Dinámico con JS) -->
+        <section id="resultados" class="tarjeta oculto">
+            <h2>Resultados del Análisis de Impacto</h2>
+            <div id="area-resultado">
+                <!-- Se inyectará con JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN CASOS DE ESTUDIO -->
+        <section id="casos" class="tarjeta">
+            <h2>Casos de Estudio para Probar</h2>
+            <p>Utilice los siguientes datos del contexto real de La Paz para verificar el funcionamiento matemático del sistema:</p>
+            <div class="tabla-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Caso / Producto</th>
+                            <th>Precio Anterior</th>
+                            <th>Precio Actual</th>
+                            <th>Consumo Semanal</th>
+                            <th>Factor de Crisis Asociado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Pollo (Granja Avícola)</strong></td>
+                            <td>15 Bs</td>
+                            <td>23 Bs</td>
+                            <td>3 kg</td>
+                            <td>Bloqueos de carreteras e inanición de pollitos (35% mortandad)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Arroz (Kilo)</strong></td>
+                            <td>8 Bs</td>
+                            <td>12 Bs</td>
+                            <td>5 kg</td>
+                            <td>Especulación y retraso en transporte pesado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONCLUSIONES -->
+        <section id="conclusiones" class="tarjeta">
+            <h2>Conclusiones</h2>
+            <p>A través de este modelo matemático se demuestra de forma cuantitativa que los bloqueos y conflictos logísticos no solo elevan los costos de transporte de manera aislada, sino que destruyen las capacidades de producción básica (como el ganado avícola en confinamiento) y merman de manera drástica el poder adquisitivo de las familias paceñas de forma inmediata.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desafío Final de Programación Web I - Aplicación Educativa</p>
+        <p>Desarrollado por: [Tu Nombre / Grupo] &copy; 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
